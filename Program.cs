@@ -1,44 +1,26 @@
-﻿using Microsoft.Extensions.Configuration;
-using Microsoft.SemanticKernel;
-using Microsoft.SemanticKernel.ChatCompletion;
+﻿using Semantic_Kernel_Demo.Steps;
 
 class Program
 {
-    static async Task Main()
+    static async Task Main(string[] args)
     {
-        
-        #region Connecting to Groq 
-        
-        var config = new ConfigurationBuilder()
-            .AddJsonFile("appsettings.json")
-            .Build();
+        Console.WriteLine("Choose step to run:");
+        Console.WriteLine("1 - Basic Prompt");
+        Console.WriteLine("2 - Chat Loop");
 
-        var apiKey = config["Groq:ApiKey"];
-        var endpoint = config["Groq:Endpoint"];
-        var modelId = config["Groq:ModelId"];
+        var choice = Console.ReadLine();
 
-        var builder = Kernel.CreateBuilder(); 
-        builder.AddOpenAIChatCompletion(
-            modelId: modelId,
-            apiKey: apiKey,
-            endpoint: new Uri(endpoint)
-        );
-
-        #endregion
-        
-        var kernel = builder.Build();
-        var chat = kernel.GetRequiredService<IChatCompletionService>();
-
-        // Instead of fixed message, ask the user what they want
-        Console.WriteLine("Enter your question for Groq: ");
-        string userInput = Console.ReadLine()!;
-
-        var history = new ChatHistory();
-        history.AddUserMessage(userInput);
-
-        var response = await chat.GetChatMessageContentsAsync(history);
-        Console.WriteLine("\n=== Groq replied ===");
-        Console.WriteLine(response[0].Content);
-        Console.WriteLine("====================");
+        switch (choice)
+        {
+            case "1":
+                await Step1_BasicPrompt.RunAsync();
+                break;
+            case "2":
+                await Step2_ChatLoop.RunAsync();
+                break;
+            default:
+                Console.WriteLine("Invalid choice.");
+                break;
+        }
     }
 }
