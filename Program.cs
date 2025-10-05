@@ -1,12 +1,16 @@
-﻿using Semantic_Kernel_Demo.Steps;
+﻿using System.Buffers;
+using Semantic_Kernel_Demo.Steps;
 
 class Program
 {
     static async Task Main(string[] args)
     {
+        #region Selecting Step 
+        
         Console.WriteLine("Choose step to run:");
         Console.WriteLine("1 - Basic Prompt");
         Console.WriteLine("2 - Chat Loop");
+        Console.WriteLine();
 
         var choice = Console.ReadLine();
 
@@ -22,5 +26,8 @@ class Program
                 Console.WriteLine("Invalid choice.");
                 break;
         }
+        
+      #endregion
+     
     }
 }
